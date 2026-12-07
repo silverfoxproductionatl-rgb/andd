@@ -1,0 +1,12 @@
+# name|source path under https://and-d.info/wp-content/uploads/|max width|mode (photo=lossy WebP, flat=lossless WebP, keep=copy as-is)
+logo|2023/12/logo.png|0|keep
+logo-white|2023/12/logo_white.png|0|keep
+favicon|2023/12/cropped-logo-270x270.png|0|keep
+venue|2025/07/andd_fv-1.jpg|1600|photo
+venue-2|2025/08/D253B5A0-BEC4-4B07-91E9-DA17D9143596_F11F7404-80C5-4368-B879-86A54226E52A_encrypted.jpg|1600|photo
+venue-3|2025/08/B98E557B-2D4B-47C8-8273-151B2FAAED06_A04A5DEF-C645-4226-870B-C1E3CBAC1B73_encrypted.jpg|1600|photo
+production|2025/07/LINE_ALBUM_andD制作案件_250603_1.jpg|1400|photo
+speaker|2025/07/LINE_ALBUM_波動スピーカー画像_250714_1.jpg|1400|photo
+marche-1|2025/08/LINE_ALBUM_2025年8月31日おおさかマルシェ_250807_5.jpg|1000|photo
+marche-2|2025/08/LINE_ALBUM_2025年8月31日おおさかマルシェ_250807_4.jpg|1000|photo
+marche-3|2025/08/LINE_ALBUM_2025年8月31日おおさかマルシェ_250807_3.jpg|1000|photo
