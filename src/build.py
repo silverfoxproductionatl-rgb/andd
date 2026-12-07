@@ -117,7 +117,7 @@ SERVICES = [
 <dl><dt>広さ</dt><dd>約170㎡</dd><dt>エリア</dt><dd>表参道・南青山（表参道駅から徒歩約4分）</dd><dt>主な用途</dt><dd>POP UPストア／展示会／ギャラリー／撮影</dd></dl>
 <div class="acts">{ext(VENUE_URL, "会場サイトを見る", "btn g")}<a class="btn" href="{{P}}contact/">空き状況を問い合わせる</a></div>""",
          badge="1F"),
-    card("svc", "venue-2", "LACOLLEZIONE 3階の多目的スペース", "EVENT SPACE ／ 3F", "LACOLLEZIONE 3F",
+    card("svc", "venue-3", "LACOLLEZIONE 3階の多目的スペース", "EVENT SPACE ／ 3F", "LACOLLEZIONE 3F",
          "約200㎡のフロア。アパレル展示会からパーティー、トークイベントまで。",
          f"""<span class="k">EVENT SPACE ／ LACOLLEZIONE 3F</span>
 <h2>展示会もパーティーも、約200㎡の多目的フロア</h2>
@@ -170,7 +170,7 @@ page("", "", "表参道・安藤忠雄建築のイベントスペース LACOLLEZ
   <ul class="hero-slides" aria-hidden="true">
     <li class="on"><img src="{{P}}assets/img/venue.webp" alt="" fetchpriority="high"></li>
     <li><img src="{{P}}assets/img/venue-3.webp" alt="" loading="lazy"></li>
-    <li><img src="{{P}}assets/img/venue-2.webp" alt="" loading="lazy"></li>
+    <li><img src="{{P}}assets/img/production.webp" alt="" loading="lazy"></li>
   </ul>
   <div class="hero-dots" role="tablist" aria-label="写真の切り替え"><button type="button" class="on" aria-label="写真1"></button><button type="button" aria-label="写真2"></button><button type="button" aria-label="写真3"></button></div>
   <div class="hero-in"><div class="wrap">
@@ -197,7 +197,7 @@ page("", "", "表参道・安藤忠雄建築のイベントスペース LACOLLEZ
 <section class="sec" id="about"><div class="wrap">
   <div class="sec-hd"><h2><small>ABOUT ／ andDについて</small>About『and D』</h2><a class="more" href="{{P}}company/">会社概要</a></div>
   <div class="about">
-    <div class="ph rv"><img src="{{P}}assets/img/venue-3.webp" alt="LACOLLEZIONE の会場風景" loading="lazy"></div>
+    <div class="ph rv"><img src="{{P}}assets/img/venue-2.webp" alt="andD が携わったイベントの会場風景" loading="lazy"></div>
     <div class="rv">
       <p class="lead">良い空間と良いサービスは、当たり前。<br>最大の付加価値は、<em>スタッフ一人ひとりの「人間力」</em>です。</p>
       <p>2016年設立の弊社は、イベント会場の管理運営業務を中心に、「あなたのニーズに更なる価値を！」を経営理念として、お客さまを陰で支えるポジションに価値を見出しています。</p>
