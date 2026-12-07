@@ -281,7 +281,20 @@
   var hero = document.querySelector('.hero');
   if (!hero) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('ready'); }); });
+  var root = document.documentElement, cover = document.querySelector('.cover');
+  function ready() { requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('ready'); }); }); if (!reduce) countUp(); }
+  if (cover && root.classList.contains('cover-play')) {
+    var opened = false;
+    var openCover = function () {
+      if (opened) return; opened = true;
+      cover.classList.add('open');
+      setTimeout(ready, 350);
+      setTimeout(function () { root.classList.remove('cover-play'); cover.remove(); }, 1400);
+    };
+    cover.addEventListener('click', openCover);           // tap to skip
+    window.addEventListener('keydown', openCover, { once: true });
+    setTimeout(openCover, 3700);
+  } else ready();
   var slides = hero.querySelectorAll('.hero-slides li'), dots = hero.querySelectorAll('.hero-dots button'), i = 0, t;
   function show(n) {
     slides[i].classList.remove('on'); dots[i].classList.remove('on');
@@ -292,8 +305,7 @@
   }
   dots.forEach(function (d, n) { d.addEventListener('click', function () { if (n !== i) show(n); }); });
   if (!reduce && slides.length > 1) t = setTimeout(function () { show(1); }, 6000);
-  if (reduce) return;
-  hero.querySelectorAll('[data-count]').forEach(function (el) {
+  function countUp() { hero.querySelectorAll('[data-count]').forEach(function (el) {
     var end = +el.getAttribute('data-count'), start = end > 1000 ? end - 40 : 0, t0 = null, dur = 1600;
     el.textContent = start;
     setTimeout(function () {
@@ -304,5 +316,5 @@
         if (k < 1) requestAnimationFrame(step);
       });
     }, 700);
-  });
+  }); }
 })();

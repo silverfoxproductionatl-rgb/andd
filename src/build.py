@@ -32,7 +32,7 @@ NAV = [("company/", "COMPANY", "会社概要"), ("#service", "SERVICE", "事業�
 def ext(url, label, cls="btn"):
     return f'<a class="{cls}" href="{url}" target="_blank" rel="noopener"><span class="ext">{label} </span></a>'
 
-def page(path, title, desc, body, current=None):
+def page(path, title, desc, body, current=None, cover=False):
     depth = 1 if path else 0
     p = "../" * depth
     def href(h):
@@ -59,9 +59,9 @@ def page(path, title, desc, body, current=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Shippori+Mincho:wght@500;600&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="{p}{CSS}">
-</head>
+{COVER_HEAD if cover else ""}</head>
 <body>
-<a class="skip" href="#main">本文へスキップ</a>
+{COVER_HTML.replace("{P}", p) if cover else ""}<a class="skip" href="#main">本文へスキップ</a>
 <div class="proposal"><span class="l"><b>PROPOSAL</b>　これは and-d.info リニューアルのご提案用サンプルサイトです（公式サイトではありません・検索エンジン非公開）</span><span class="s"><b>PROPOSAL</b>　リニューアル提案用サンプル</span></div>
 <header class="hd">
   <div class="wrap">
@@ -94,6 +94,19 @@ def page(path, title, desc, body, current=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     return out
+
+# ---------- opening cover (top page, once per browser session) ----------
+COVER_HEAD = """<script>(function(){var d=document.documentElement,s=false;try{s=sessionStorage.getItem('andd-cover')==='1';sessionStorage.setItem('andd-cover','1')}catch(e){}if(!s&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('cover-play')})();</script>
+"""
+COVER_HTML = """<div class="cover" aria-hidden="true">
+  <div class="cv-half cv-l"></div><div class="cv-half cv-r"></div>
+  <div class="cv-in">
+    <div class="cv-logo"><img src="{P}assets/img/logo.png" alt="" width="180" height="194"></div>
+    <span class="cv-line"></span>
+    <p class="cv-tag">Adding further value to your needs</p>
+  </div>
+</div>
+"""
 
 # ---------- card builder ----------
 def card(group, img, alt, kicker, title, summary, detail_html, badge="", vis=None, cls=""):
@@ -213,7 +226,7 @@ page("", "", "表参道・安藤忠雄建築のイベントスペース LACOLLEZ
   <ul class="grid g3">{"".join(NEWS)}</ul>
 </div></section>
 {CONTACT_BAND}
-""")
+""", cover=True)
 
 # ---------- COMPANY ----------
 page("company", "会社概要", "株式会社and D の会社概要。代表取締役 佐藤 龍。", f"""
