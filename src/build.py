@@ -57,7 +57,7 @@ def page(path, title, desc, body, current=None):
 <link rel="icon" href="{p}assets/img/favicon.png">
 <link rel="apple-touch-icon" href="{p}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Noto+Sans+JP:wght@400;700;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Shippori+Mincho:wght@500;600&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="{p}{CSS}">
 </head>
 <body>
@@ -166,23 +166,28 @@ CONTACT_BAND = f"""<section class="sec last"><div class="wrap">
 
 # ---------- TOP ----------
 page("", "", "表参道・安藤忠雄建築のイベントスペース LACOLLEZIONE の運営、イベント制作、波動スピーカー販売の株式会社and D。", f"""
-<section class="hero"><div class="wrap">
-  <div class="hero-card">
-    <img class="bg" src="{{P}}assets/img/venue.webp" alt="表参道 LACOLLEZIONE の白い会場" fetchpriority="high">
-    <div class="hero-copy">
-      <p class="k">EVENT SPACE &amp; PRODUCTION ・ OMOTESANDO</p>
-      <h1>あなたのニーズに<br>更なる価値を！</h1>
-      <p class="en">Adding further value to your needs!</p>
-      <div class="hero-actions"><a class="btn g" href="#service">事業内容を見る</a><a class="btn w" href="{{P}}contact/">お問い合わせ</a></div>
-    </div>
-  </div>
-  <ul class="facts">
-    <li><b>2016</b><span>設立</span></li>
-    <li><b>表参道</b><span>安藤忠雄建築の会場</span></li>
-    <li><b>170 / 200㎡</b><span>1F・3F 多目的スペース</span></li>
-    <li><b>One-stop</b><span>会場選定から当日運営まで</span></li>
+<section class="hero" aria-label="andD">
+  <ul class="hero-slides" aria-hidden="true">
+    <li class="on"><img src="{{P}}assets/img/venue.webp" alt="" fetchpriority="high"></li>
+    <li><img src="{{P}}assets/img/venue-3.webp" alt="" loading="lazy"></li>
+    <li><img src="{{P}}assets/img/venue-2.webp" alt="" loading="lazy"></li>
   </ul>
-</div></section>
+  <div class="hero-dots" role="tablist" aria-label="写真の切り替え"><button type="button" class="on" aria-label="写真1"></button><button type="button" aria-label="写真2"></button><button type="button" aria-label="写真3"></button></div>
+  <div class="hero-in"><div class="wrap">
+    <div class="hero-copy">
+      <p class="k up">EVENT SPACE &amp; PRODUCTION — OMOTESANDO</p>
+      <h1 class="up d1">あなたのニーズに<br>更なる価値を！</h1>
+      <p class="en up d2">Adding further value to your needs!</p>
+      <div class="hero-actions up d3"><a class="btn g" href="#service">事業内容を見る</a><a class="btn w" href="{{P}}contact/">お問い合わせ</a></div>
+    </div>
+    <ul class="facts">
+      <li><b data-count="2016">2016</b><span>設立</span></li>
+      <li><b>表参道</b><span>安藤忠雄建築の会場</span></li>
+      <li><b><span class="sr">約</span><i data-count="170" style="font-style:normal">170</i> / <i data-count="200" style="font-style:normal">200</i>㎡</b><span>1F・3F 多目的スペース</span></li>
+      <li><b>One-stop</b><span>会場選定から当日運営まで</span></li>
+    </ul>
+  </div></div>
+</section>
 
 <section class="sec" id="service"><div class="wrap">
   <div class="sec-hd"><h2><small>SERVICE ／ 事業内容</small>Service</h2></div>
